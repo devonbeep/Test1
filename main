@@ -1,0 +1,47 @@
+import kylskåpet
+
+# Uppdatera dagar direkt när programmet startar
+meddelanden = kylskåpet.uppdatera_dagar()
+for m in meddelanden:
+    print(m)
+
+while True:
+    val = input("Vad vill du göra? (lägg in/kolla/lista/ta ut/avsluta): ")
+
+    if val.lower() == "avsluta":
+        print("Hejdå! Din kylskåpsdata är sparad.")
+        break
+
+    elif val.lower() == "lägg in":
+        produkt = input("Produktnamn: ")
+        dagar = int(input(f"Om hur många dagar går din {produkt} ut? "))
+        antal = int(input(f"Hur många {produkt} lägger du in? "))
+        mått = input(f"Vilket mått används? (t.ex. stycken, liter, dl): ")
+        kylskåpet.lagg_till_produkt(produkt, dagar, antal, mått)
+        print(f"{produkt} har lagts till i kylen!")
+
+    elif val.lower() == "kolla":
+        produkt = input("Vilken produkt vill du kolla? ")
+        info = kylskåpet.kolla_produkt(produkt)
+        if info:
+            print(f"{produkt}: {info['antal']} {info['mått']} kvar, går ut om {info['dagar']} dagar")
+        else:
+            print(f"{produkt} finns inte i kylen.")
+
+    elif val.lower() == "lista":
+        alla = kylskåpet.lista_produkter()
+        if alla:
+            print("Alla produkter i kylen:")
+            for namn, info in alla.items():
+                print(f"{namn}: {info['antal']} {info['mått']} kvar, går ut om {info['dagar']} dagar")
+        else:
+            print("Kylen är tom!")
+
+    elif val.lower() == "ta ut":
+        produkt = input("Vilken produkt vill du ta ut? ")
+        antal_att_ta = int(input(f"Hur många {produkt} vill du ta ut? "))
+        lyckades = kylskåpet.ta_bort_produkt(produkt, antal_att_ta)
+        if lyckades:
+            print(f"{antal_att_ta} {produkt} har tagits ut ur kylen!")
+        else:
+            print(f"{produkt} fanns inte i kylen.")
